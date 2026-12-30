@@ -14,7 +14,7 @@
     --flame: #ef5a2f;
 
     --font: "EB Garamond", "Garamond", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-    --measure: 40rem;
+    --measure: 52rem;
     --gutter: clamp(1.15rem, 5vw, 2rem);
     --bar-h: 3.4rem;
     --frame: 68rem;
@@ -141,10 +141,13 @@ h3 a:hover { color: var(--blue); text-decoration: underline; }
 section p { margin: 0.3rem 0 0; color: var(--ink-2); }
 
 /* Recent work: a compact list, one small figure beside each text */
-#work > .project { max-width: 52rem; }
-.project { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1.1rem; align-items: start; padding: 1.25rem 0; border-top: 1px solid var(--rule); }
+.project { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 0.6rem 1.1rem; align-items: center; padding: 1.25rem 0; border-top: 1px solid var(--rule); }
 .project:first-of-type { border-top: 0; padding-top: 0.5rem; }
 .project h3 { font-size: 1.25rem; }
+@media (max-width: 39.99rem) {
+    .project > div { display: contents; }
+    .project p { grid-column: 1 / -1; margin: 0; }
+}
 .shot img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border: 1px solid var(--rule); }
 @media (min-width: 40rem) {
     .project { grid-template-columns: 13rem minmax(0, 1fr); gap: 1.75rem; align-items: center; }
