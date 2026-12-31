@@ -166,6 +166,7 @@ section p { margin: 0.3rem 0 0; color: var(--ink-2); }
 .yr { color: var(--muted); font-size: 1rem; font-variant-numeric: lining-nums tabular-nums; }
 .papers a { color: var(--ink); text-decoration: none; font-weight: 500; line-height: 1.35; }
 .papers a:hover { color: var(--blue); text-decoration: underline; }
+.papers p a { color: var(--blue); text-decoration: underline; text-underline-offset: .2em; }
 .papers p, .path p { font-size: 1rem; color: var(--muted); }
 .path b { font-weight: 600; }
 .path b a { color: inherit; text-decoration-color: var(--rule); }
