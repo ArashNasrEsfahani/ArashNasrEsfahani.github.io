@@ -32,7 +32,7 @@
 
 <section class="abs">
   <h2>Abstract</h2>
-  <p>Retrieval-augmented generation (RAG) lets a language model answer from retrieved documents, but a wrong answer does not show whether the model failed or the evidence never reached it. This paper presents AnyRAG, a benchmark of Persian and English documents in which the passages needed for each answer are annotated. Six setups are compared on 298 questions. A swap experiment then changes only the evidence and matches every change with a control. Adding the missing passages raised accuracy by 56 percentage points over the control, and removing the needed passages lowered it by 71 points. RAG evaluations should therefore report what reaches the reader.</p>
+  <p>When a retrieval-augmented generation (RAG) system gives a wrong answer, it is easy to blame the language model. This paper shows that the text it was given decides most answers. The question and the model stayed the same, and only the retrieved text was changed. Adding the missing passages gave 83.8% correct answers, against 27.8% when other text was added. Removing the needed passages left 21.5% correct, against 92.6% when other text was removed. A stronger model did not rescue a weak search. A search agent looked like the clear winner, but most of its lead was gone once a single search could pass on more text. A human check found the language-model judges too strict, so the true differences are probably smaller, but still large. The results rest on AnyRAG, a new benchmark of long, real documents in Persian and English. Before replacing the model, check what it was given to read.</p>
 </section>
 
 <figure>
