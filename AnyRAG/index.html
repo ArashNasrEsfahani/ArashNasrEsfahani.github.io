@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Don't Blame the Reader: A Controlled Study of How Retrieved Evidence Decides RAG Answers</title>
-<meta name="description" content="Research paper on retrieval-augmented generation (RAG). It tests how much the text that reaches a language model decides its answer, on 298 Persian and English questions.">
+<title>Don't Blame the Reader: A Controlled Comparison of RAG Methods</title>
+<meta name="description" content="Research paper on retrieval-augmented generation (RAG). It compares five RAG systems on 298 questions about Persian and English documents and explains why their results differ.">
 <meta name="color-scheme" content="light dark">
-<meta property="og:title" content="Don't Blame the Reader: A Controlled Study of How Retrieved Evidence Decides RAG Answers">
-<meta property="og:description" content="Research paper on retrieval-augmented generation (RAG). It tests how much the text that reaches a language model decides its answer, on 298 Persian and English questions.">
+<meta property="og:title" content="Don't Blame the Reader: A Controlled Comparison of RAG Methods">
+<meta property="og:description" content="Research paper on retrieval-augmented generation (RAG). It compares five RAG systems on 298 questions about Persian and English documents and explains why their results differ.">
 <meta property="og:type" content="article">
-<meta property="og:image" content="https://arashnasresfahani.github.io/AnyRAG/assets/img/og.png?v=7">
+<meta property="og:image" content="https://arashnasresfahani.github.io/AnyRAG/assets/img/og.png?v=8">
 <meta property="og:url" content="https://arashnasresfahani.github.io/AnyRAG/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://arashnasresfahani.github.io/AnyRAG/">
@@ -23,7 +23,7 @@
 <body>
 <main>
 <header>
-  <h1>Don't Blame the Reader: A Controlled Study of How Retrieved Evidence Decides RAG Answers</h1>
+  <h1>Don't Blame the Reader: A Controlled Comparison of RAG Methods</h1>
   <p class="by">Arash Nasr Esfahani, Hedieh Sajedi</p>
   <p class="aff">School of Mathematics, Statistics and Computer Science, College of Science, University of Tehran, Tehran, Iran</p>
   <p class="aff">Manuscript in preparation, 2026</p>
@@ -32,33 +32,16 @@
 
 <section class="abs">
   <h2>Abstract</h2>
-  <p>When a retrieval-augmented generation (RAG) system gives a wrong answer, it is easy to blame the language model. This paper shows that the text it was given decides most answers. The question and the model stayed the same, and only the retrieved text was changed. Adding the missing passages gave 83.8% correct answers, against 27.8% when other text was added. Removing the needed passages left 21.5% correct, against 92.6% when other text was removed. A stronger model did not rescue a weak search. A search agent looked like the clear winner, but most of its lead was gone once a single search could pass on more text. A human check found the language-model judges too strict, so the true differences are probably smaller, but still large. The results rest on AnyRAG, a new benchmark of long, real documents in Persian and English. Before replacing the model, check what it was given to read.</p>
+  <p>Retrieval-augmented generation (RAG) systems ground the answers of a language model in retrieved documents. They range from a single search to reranking, passage selection by a language model and agents that search repeatedly. When such systems are compared only by accuracy, it remains unclear why one performs better than another. This paper presents AnyRAG, a human-verified benchmark of questions on long, real documents in Persian and English, in which the passages needed for each answer are annotated. These annotations show whether an error arose because the needed evidence was not delivered or because the language model did not use it. The benchmark is used to compare five RAG systems with an open and a frontier language model. With the same open model, accuracy ranged from 48.7% for a hybrid search to 77.7% for a search agent. Replacing the open model with the frontier model had little effect unless the model also conducted the search. A reranked search with a larger evidence budget came close to the agent, and the difference was not significant. The systems differed mainly in how often they delivered the needed passages. Once all of these passages were available, their accuracy was similar, and a controlled experiment that changed only the passages supported this explanation. A human assessment indicated that the automatic judges were too strict, so the differences are probably smaller than measured. These findings suggest that improving retrieval is likely to benefit a failing RAG system more than replacing its language model.</p>
 </section>
 
 <figure>
-<video controls playsinline preload="metadata" poster="assets/img/explainer_en.jpg?v=8" src="assets/video/explainer_en.mp4?v=8" aria-label="Video summary of the study: the benchmark, the six setups, the swap experiment and the results"></video>
+<video controls playsinline preload="metadata" poster="assets/img/explainer_en.jpg?v=9" src="assets/video/explainer_en.mp4?v=9" aria-label="Video summary of the study: the benchmark, the six setups, the swap experiment and the results"></video>
 <figcaption><b>Video 1.</b> Summary of the study: the benchmark, the six setups, the swap experiment and the results.</figcaption>
 </figure>
 
 <section>
-  <h2>1. Effect of the evidence</h2>
-  <p>Each question was answered from two packs of nearly equal length. They differ only in whether they hold the needed evidence.</p>
-  <figure>
-  <div class="legend"><span><i class="s1"></i>Needed evidence present</span><span><i class="s2"></i>Needed evidence absent</span></div>
-  <div class="chart" role="group" aria-label="Accuracy in percent">
-      <div class="grp">Incomplete evidence, <i>n</i> = 133</div>
-      <div class="bar" tabindex="0" data-v="83.8" data-tip="Missing evidence added: 83.8% accuracy, 133 questions"><span>Missing evidence added</span><div><i class="s1"></i><b></b></div></div>
-      <div class="bar" tabindex="0" data-v="27.8" data-tip="Unrelated text added (control): 27.8% accuracy, 133 questions"><span>Unrelated text added</span><div><i class="s2"></i><b></b></div></div>
-      <div class="grp">Complete evidence, <i>n</i> = 128</div>
-      <div class="bar" tabindex="0" data-v="92.6" data-tip="Unrelated text removed (control): 92.6% accuracy, 128 questions"><span>Unrelated text removed</span><div><i class="s1"></i><b></b></div></div>
-      <div class="bar" tabindex="0" data-v="21.5" data-tip="Needed evidence removed: 21.5% accuracy, 128 questions"><span>Needed evidence removed</span><div><i class="s2"></i><b></b></div></div>
-  </div>
-  <figcaption><b>Figure 1.</b> Accuracy (%) in the swap experiment, with GLM-5.3-flash as the reader. Both differences are significant (<i>p</i> &lt; .001).</figcaption>
-  </figure>
-</section>
-
-<section>
-  <h2>2. Comparison of the setups</h2>
+  <h2>1. Comparison of the setups</h2>
   <figure>
   <figcaption class="up"><b>Table 1.</b> Accuracy and cost of the six setups on 298 questions, with GLM-5.3-flash as the reader.</figcaption>
   <div class="sc"><table>
@@ -77,6 +60,23 @@
 </section>
 
 <section>
+  <h2>2. Why the setups differ</h2>
+  <p>The setups differ mainly in how often they deliver the passages that an answer needs. A swap experiment tested this cause. Each question was answered from two packs of nearly equal length, which differ only in whether they hold the needed evidence.</p>
+  <figure>
+  <div class="legend"><span><i class="s1"></i>Needed evidence present</span><span><i class="s2"></i>Needed evidence absent</span></div>
+  <div class="chart" role="group" aria-label="Accuracy in percent">
+      <div class="grp">Incomplete evidence, <i>n</i> = 133</div>
+      <div class="bar" tabindex="0" data-v="83.8" data-tip="Missing evidence added: 83.8% accuracy, 133 questions"><span>Missing evidence added</span><div><i class="s1"></i><b></b></div></div>
+      <div class="bar" tabindex="0" data-v="27.8" data-tip="Unrelated text added (control): 27.8% accuracy, 133 questions"><span>Unrelated text added</span><div><i class="s2"></i><b></b></div></div>
+      <div class="grp">Complete evidence, <i>n</i> = 128</div>
+      <div class="bar" tabindex="0" data-v="92.6" data-tip="Unrelated text removed (control): 92.6% accuracy, 128 questions"><span>Unrelated text removed</span><div><i class="s1"></i><b></b></div></div>
+      <div class="bar" tabindex="0" data-v="21.5" data-tip="Needed evidence removed: 21.5% accuracy, 128 questions"><span>Needed evidence removed</span><div><i class="s2"></i><b></b></div></div>
+  </div>
+  <figcaption><b>Figure 1.</b> Accuracy (%) in the swap experiment, with GLM-5.3-flash as the reader. Both differences are significant (<i>p</i> &lt; .001).</figcaption>
+  </figure>
+</section>
+
+<section>
   <h2>3. Limitations</h2>
   <ul>
     <li>Accuracy was scored by language-model judges. In a human check, the lead of the agent over HR is estimated at 11 to 18 points instead of 24.</li>
@@ -87,8 +87,8 @@
 <section id="cite">
   <h2>Citation</h2>
   <pre>@unpublished{nasresfahani2026reader,
-  title  = {Don't Blame the Reader: A Controlled Study of How Retrieved
-            Evidence Decides RAG Answers},
+  title  = {Don't Blame the Reader: A Controlled Comparison of
+            RAG Methods},
   author = {Nasr Esfahani, Arash and Sajedi, Hedieh},
   year   = {2026},
   note   = {Manuscript in preparation}
